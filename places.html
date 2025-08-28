@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story Constellation - Places</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">Story Constellation</h1>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Stories</a>
+                <a href="characters.html" class="nav-link">Characters</a>
+                <a href="places.html" class="nav-link active">Places</a>
+                <a href="things.html" class="nav-link">Things</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h2>World Geography</h2>
+            <div class="page-controls">
+                <div class="view-toggle">
+                    <button class="view-btn active" id="cardsViewBtn">Location Cards</button>
+                    <button class="view-btn" id="networkViewBtn">Geography Network</button>
+                </div>
+                <button class="add-story-btn" id="addPlaceBtn">+ Add New Place</button>
+                <button class="add-connection-btn" id="addConnectionBtn" style="display: none;">+ Add Connection</button>
+            </div>
+        </div>
+
+        <!-- Places Container -->
+        <section class="stories-container" id="placesContainer">
+            <!-- Place cards will be dynamically added here -->
+        </section>
+
+        <!-- Network Visualization Container -->
+        <section class="network-container" id="networkContainer">
+            <div class="network-controls">
+                <button class="network-control-btn" id="fitNetworkBtn" title="Fit to Screen">🔍</button>
+                <button class="network-control-btn" id="centerNetworkBtn" title="Center Network">🎯</button>
+                <button class="network-control-btn" id="layoutNetworkBtn" title="Re-layout">🔄</button>
+            </div>
+            <div class="network-view" id="networkView">
+                <!-- Cytoscape network graph will be rendered here -->
+            </div>
+            <div class="network-legend">
+                <h4 style="margin-bottom: 0.5rem; color: #e94560;">Legend</h4>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #e94560;"></div>
+                    <span>Place</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-line" style="background-color: #0f3460;"></div>
+                    <span>Connection</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-line" style="background-color: #4CAF50; width: 20px; height: 3px;"></div>
+                    <span>Contains</span>
+                </div>
+                <div style="margin-top: 0.5rem; font-size: 0.7rem; color: #888;">
+                    Drag • Zoom • Double-click to edit
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Place Modal -->
+    <div class="modal" id="placeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Place</h3>
+                <span class="close-btn" id="closeModal">&times;</span>
+            </div>
+            <form class="story-form" id="placeForm">
+                <div class="form-group">
+                    <label for="placeName">Place Name:</label>
+                    <input type="text" id="placeName" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="placeType">Place Type:</label>
+                    <select id="placeType" name="type">
+                        <option value="">Select type...</option>
+                        <option value="continent">Continent</option>
+                        <option value="country">Country</option>
+                        <option value="region">Region</option>
+                        <option value="city">City</option>
+                        <option value="town">Town</option>
+                        <option value="village">Village</option>
+                        <option value="building">Building</option>
+                        <option value="landmark">Landmark</option>
+                        <option value="natural">Natural Feature</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="placeDescription">Description:</label>
+                    <textarea id="placeDescription" name="description" rows="4" placeholder="Geography, culture, notable features..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="placePopulation">Population/Size:</label>
+                    <input type="text" id="placePopulation" name="population" placeholder="10,000 people, vast, small, etc.">
+                </div>
+                
+                <div class="form-group">
+                    <label for="placeTags">Tags (comma-separated):</label>
+                    <input type="text" id="placeTags" name="tags" placeholder="coastal, magical, dangerous, ancient, etc.">
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="button" class="cancel-btn" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="save-btn">Save Place</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Connection Modal -->
+    <div class="modal" id="connectionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="connectionModalTitle">Add Place Connection</h3>
+                <span class="close-btn" id="closeConnectionModal">&times;</span>
+            </div>
+            <form class="connection-form" id="connectionForm">
+                <div class="form-group">
+                    <label for="sourcePlace">From Place:</label>
+                    <select id="sourcePlace" name="source" required>
+                        <option value="">Select place...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="targetPlace">To Place:</label>
+                    <select id="targetPlace" name="target" required>
+                        <option value="">Select place...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="connectionType">Connection Type:</label>
+                    <select id="connectionType" name="relationship" required>
+                        <option value="">Select connection...</option>
+                        <option value="contains">Contains (parent contains child)</option>
+                        <option value="borders">Borders (adjacent)</option>
+                        <option value="connected">Connected by road/path</option>
+                        <option value="near">Near/Close to</option>
+                        <option value="trade">Trade route</option>
+                        <option value="other">Other relationship</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="connectionDescription">Description (optional):</label>
+                    <textarea id="connectionDescription" name="description" rows="3" placeholder="Details about the connection..."></textarea>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="button" class="cancel-btn" id="cancelConnectionBtn">Cancel</button>
+                    <button type="submit" class="save-btn">Save Connection</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/cytoscape@3.26.0/dist/cytoscape.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="cross-links.js"></script>
+    <script src="database.js"></script>
+    <script src="places.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story Constellation - Characters</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">Story Constellation</h1>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">Stories</a>
+                <a href="characters.html" class="nav-link active">Characters</a>
+                <a href="places.html" class="nav-link">Places</a>
+                <a href="things.html" class="nav-link">Things</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h2>Character Network</h2>
+            <div class="page-controls">
+                <div class="view-toggle">
+                    <button class="view-btn active" id="cardsViewBtn">Profile Cards</button>
+                    <button class="view-btn" id="networkViewBtn">Relationship Network</button>
+                </div>
+                <button class="add-story-btn" id="addCharacterBtn">+ Add New Character</button>
+                <button class="add-connection-btn" id="addRelationshipBtn" style="display: none;">+ Add Relationship</button>
+            </div>
+        </div>
+
+        <!-- Characters Container -->
+        <section class="stories-container" id="charactersContainer">
+            <!-- Character cards will be dynamically added here -->
+        </section>
+
+        <!-- Network Visualization Container -->
+        <section class="network-container" id="networkContainer">
+            <div class="network-controls">
+                <button class="network-control-btn" id="fitNetworkBtn" title="Fit to Screen">🔍</button>
+                <button class="network-control-btn" id="centerNetworkBtn" title="Center Network">🎯</button>
+                <button class="network-control-btn" id="layoutNetworkBtn" title="Re-layout">🔄</button>
+            </div>
+            <div class="network-view" id="networkView">
+                <!-- Cytoscape network graph will be rendered here -->
+            </div>
+            <div class="network-legend">
+                <h4 style="margin-bottom: 0.5rem; color: #e94560;">Legend</h4>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #e94560;"></div>
+                    <span>Character</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-line" style="background-color: #0f3460;"></div>
+                    <span>Relationship</span>
+                </div>
+                <div style="margin-top: 0.5rem; font-size: 0.7rem; color: #888;">
+                    Drag • Zoom • Double-click to edit
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Character Modal -->
+    <div class="modal" id="characterModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Character</h3>
+                <span class="close-btn" id="closeModal">&times;</span>
+            </div>
+            <form class="story-form" id="characterForm">
+                <div class="form-group">
+                    <label for="characterName">Character Name:</label>
+                    <input type="text" id="characterName" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="characterRole">Role/Occupation:</label>
+                    <input type="text" id="characterRole" name="role" placeholder="protagonist, villain, mentor, etc.">
+                </div>
+                
+                <div class="form-group">
+                    <label for="characterDescription">Description/Background:</label>
+                    <textarea id="characterDescription" name="description" rows="4" placeholder="Personality, background, motivations..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="characterAge">Age:</label>
+                    <input type="text" id="characterAge" name="age" placeholder="25, young adult, ancient, etc.">
+                </div>
+                
+                <div class="form-group">
+                    <label for="characterTags">Tags (comma-separated):</label>
+                    <input type="text" id="characterTags" name="tags" placeholder="magic-user, warrior, noble, etc.">
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="button" class="cancel-btn" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="save-btn">Save Character</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Relationship Modal -->
+    <div class="modal" id="relationshipModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="relationshipModalTitle">Add Character Relationship</h3>
+                <span class="close-btn" id="closeRelationshipModal">&times;</span>
+            </div>
+            <form class="connection-form" id="relationshipForm">
+                <div class="form-group">
+                    <label for="sourceCharacter">From Character:</label>
+                    <select id="sourceCharacter" name="source" required>
+                        <option value="">Select character...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="targetCharacter">To Character:</label>
+                    <select id="targetCharacter" name="target" required>
+                        <option value="">Select character...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="relationshipType">Relationship Type:</label>
+                    <input type="text" id="relationshipType" name="relationship" placeholder="family, friend, enemy, mentor, rival..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="relationshipDescription">Description (optional):</label>
+                    <textarea id="relationshipDescription" name="description" rows="3" placeholder="Details about their relationship..."></textarea>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="button" class="cancel-btn" id="cancelRelationshipBtn">Cancel</button>
+                    <button type="submit" class="save-btn">Save Relationship</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/cytoscape@3.26.0/dist/cytoscape.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="cross-links.js"></script>
+    <script src="database.js"></script>
+    <script src="characters.js"></script>
+</body>
+</html>

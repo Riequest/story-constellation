@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story Constellation - Stories</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">Story Constellation</h1>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link active">Stories</a>
+                <a href="characters.html" class="nav-link">Characters</a>
+                <a href="places.html" class="nav-link">Places</a>
+                <a href="things.html" class="nav-link">Things</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <h2>Story Constellation</h2>
+            <div class="page-controls">
+                <div class="view-toggle">
+                    <button class="view-btn active" id="cardsViewBtn">Cards View</button>
+                    <button class="view-btn" id="networkViewBtn">Network View</button>
+                </div>
+                <button class="add-story-btn" id="addStoryBtn">+ Add New Story</button>
+                <button class="add-connection-btn" id="addConnectionBtn" style="display: none;">+ Add Connection</button>
+            </div>
+        </div>
+
+        <!-- Stories Container -->
+        <section class="stories-container" id="storiesContainer">
+            <!-- Story cards will be dynamically added here -->
+        </section>
+
+        <!-- Network Visualization Container -->
+        <section class="network-container" id="networkContainer">
+            <div class="network-controls">
+                <button class="network-control-btn" id="fitNetworkBtn" title="Fit to Screen">🔍</button>
+                <button class="network-control-btn" id="centerNetworkBtn" title="Center Network">🎯</button>
+                <button class="network-control-btn" id="layoutNetworkBtn" title="Re-layout">🔄</button>
+            </div>
+            <div class="network-view" id="networkView">
+                <!-- Cytoscape network graph will be rendered here -->
+            </div>
+            <div class="network-legend">
+                <h4 style="margin-bottom: 0.5rem; color: #e94560;">Legend</h4>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #e94560;"></div>
+                    <span>Story Node</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-line" style="background-color: #0f3460;"></div>
+                    <span>Connection</span>
+                </div>
+                <div style="margin-top: 0.5rem; font-size: 0.7rem; color: #888;">
+                    Drag nodes • Zoom with scroll • Double-click to edit
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Adding/Editing Stories -->
+    <div class="modal" id="storyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Story</h3>
+                <span class="close-btn" id="closeModal">&times;</span>
+            </div>
+            <form class="story-form" id="storyForm">
+                <div class="form-group">
+                    <label for="storyTitle">Story Title:</label>
+                    <input type="text" id="storyTitle" name="title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="storyDescription">Description:</label>
+                    <textarea id="storyDescription" name="description" rows="4"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="storyGenre">Genre:</label>
+                    <input type="text" id="storyGenre" name="genre">
+                </div>
+                
+                <div class="form-group">
+                    <label for="storyTags">Tags (comma-separated):</label>
+                    <input type="text" id="storyTags" name="tags" placeholder="fantasy, adventure, mystery">
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="button" class="cancel-btn" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="save-btn">Save Story</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Connection Modal -->
+    <div class="modal" id="connectionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="connectionModalTitle">Add Story Connection</h3>
+                <span class="close-btn" id="closeConnectionModal">&times;</span>
+            </div>
+            <form class="connection-form" id="connectionForm">
+                <div class="form-group">
+                    <label for="sourceStory">From Story:</label>
+                    <select id="sourceStory" name="source" required>
+                        <option value="">Select story...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="targetStory">To Story:</label>
+                    <select id="targetStory" name="target" required>
+                        <option value="">Select story...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="relationshipType">Relationship Type:</label>
+                    <input type="text" id="relationshipType" name="relationship" placeholder="sequel, prequel, related, spin-off..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="connectionDescription">Description (optional):</label>
+                    <textarea id="connectionDescription" name="description" rows="3" placeholder="Describe how these stories are connected..."></textarea>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="button" class="cancel-btn" id="cancelConnectionBtn">Cancel</button>
+                    <button type="submit" class="save-btn">Save Connection</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/cytoscape@3.26.0/dist/cytoscape.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="cross-links.js"></script>
+    <script src="database.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
